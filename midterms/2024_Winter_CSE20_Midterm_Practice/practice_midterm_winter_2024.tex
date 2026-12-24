@@ -1,0 +1,449 @@
+\documentclass[11pt,twoside]{article}
+
+\usepackage{style}
+\usepackage[hmargin=.75in,vmargin=1in]{geometry}
+\usepackage{fancyhdr,lastpage,multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{comment}
+\usepackage{listings}
+
+\graphicspath{images}
+\flushbottom
+\allowdisplaybreaks
+\pagestyle{fancyplain}
+\let\headrule=\empty
+\let\footrule=\empty
+\ifsolutions
+\lhead{{\bfseries \session}}\else
+\lhead[]{{\bfseries \session}}\fi
+\ifsolutions
+\chead{{\bfseries\large \testhead\ ---
+    \ifcondensed Solutions\else Marking Scheme\fi}}\else
+\chead
+   [{\slshape\large }]
+   {{\bfseries\large \testhead}}\fi
+\ifsolutions
+\rhead{{\bfseries \courseno}}\else
+\rhead[]{{\bfseries \courseno}}\fi
+\lfoot{{Page \thepage\ of \pageref{LastPage}}}
+\cfoot[]{\ifsolutions\else\fancyplain{{\slshape\Large Good Luck!}}
+   {}\fi}
+\rfoot[{\scshape\small cont'd$\ldots$}]{{\scshape\small over$\ldots$}}
+
+\begin{document}
+
+%% Cover Page %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%{{%%
+\newpage
+\thispagestyle{plain}
+\begin{center}
+\large
+\begin{tabular}{@{}rl@{}}
+        Duration: & \strong{90 minutes} \\
+\end{tabular}
+\end{center}
+\vstretch
+\begin{center}
+\large
+\begin{tabular}{rl}
+    \strong{Student Number:} & \studentnumberboxes \\[2ex]
+    \strong{Last (Family) Name(s):} & \urule{4in} \\[2ex]
+    \strong{First (Given) Name(s):} & \urule{4in} \\[2ex]
+\end{tabular}
+\end{center}
+\vstretch
+\begin{center}
+\Large
+\rule[.1875\baselineskip]{\textwidth}{1pt}\\
+    \altemph{Do \strong{not} turn this page
+    until you have received the signal to start.} \\
+    In the meantime,
+    please read the instructions below \altemph{carefully}.
+\rule[.1875\baselineskip]{\textwidth}{1pt}\\
+\end{center}
+\vstretch
+\begin{center}
+\parbox{5in}{
+    \qquad
+    This exam consists of \ref{LastQN} {question\ifnum1<0\ref{LastQN}s\fi} on
+    \pageref{LastPage} {page\ifnum1<0\pageref{LastPage}s\fi}
+    (including this one), printed on both sides of the paper.
+    \altemph{When you receive the signal to start,
+    please make sure that your copy of the test is complete,
+    fill in the identification section above and
+    write your name on the back of the last page.}
+    \qquad
+    
+    Answer each question directly on the test paper, in the space provided.
+    \qquad
+    
+    Write up your solutions carefully!
+    In particular, use notation, terminology, and syntax correctly and
+    explain what you are trying to do ---
+    part marks \altemph{will} be given for showing that
+    you know the general structure of an answer,
+    even if your solution is incomplete.
+    \qquad
+    
+    If you are unable to answer a question (or part),
+    you will get 10\% of the marks for that question (or part)
+    if you write ``I don't know'' and nothing else ---
+    you will \altemph{not} get those marks
+    if your answer is completely blank, or
+    if it contains contradictory statements
+    (such as ``I don't know'' followed or preceded by
+    parts of a solution that have not been crossed off).
+}%parbox
+\hstretch
+\markingguide
+\end{center}
+\newpage
+\question{11}
+For each of the following questions, circle T (true) or F (false).\\
+
+
+\begin{itemize}[label={T \ \ F \tab}, leftmargin=*]
+    \item All elements of a list must have the same type.
+    \item If a function has no parameters, then we don't need parentheses when we call it.
+    \item Several \texttt{print("..something..", end = " ")} statements can cause a single line of output to be displayed.
+    \item \texttt{5 > 10 or not 20 == 10 * 2}
+    \item \texttt{not (\textquotesingle Benedict\textquotesingle > \textquotesingle Nick\textquotesingle)}
+    \item \texttt{max(["a", "aa", "aaa", "aaaa"]) == "aaaa"}
+    \item  The section of code shown below would run and gives as output: \texttt{5} \\
+    \texttt{
+        \tab sum = 0\\
+        \tab for i in range(4):\\
+        \tab \tab sum += i\\
+        \tab print(sum)
+    }
+    \item  The following statements in Python would be useful for checking if a String is 4 characters long.\\
+    \texttt{
+        \tab s = "aaaa"\\
+        \tab if(len(s) = 4):\\
+        \tab \tab print("Length is four.")
+    }
+    \item \texttt{Tuple} is an immutable data type.
+    \item The default return value from a function is 0.
+    \item \texttt{len(\{1, 1, 2, 2, 3, 3\}) == 6}
+\end{itemize}
+\question {51}
+\subquestion{4}
+What is the output of the following code?\\
+\texttt{
+\begin{tabular}{l}
+\\
+\tab fruit = \string{\string}\\
+\tab def addone(index):\\
+\tab\tab if index in fruit:\\
+\tab\tab\tab fruit[index] += 1\\
+\tab\tab else:\\
+\tab\tab\tab fruit[index] = 1\\
+\tab addone(\textquotesingle Apple\textquotesingle)\\
+\tab print (len(fruit))\\
+\tab addone(\textquotesingle Banana\textquotesingle)\\
+\tab print (len(fruit))\\
+\tab addone(\textquotesingle apple\textquotesingle)\\
+\tab print (len(fruit))\\
+\tab addone(\textquotesingle Apple\textquotesingle )\\
+\tab print (len(fruit))\\
+\end{tabular}
+} 
+\hspace{4 cm}
+\begin{tabular}{l}
+     \fbox{\rule{2in}{0pt}\rule[14ex]{0pt}{4ex}}
+\end{tabular}
+\subquestion{3} What is the output of the following code?\\
+\texttt{
+\begin{tabular}{l}
+\\
+\tab a, b = False, False\\
+\tab if	a or not b:\\
+\tab \tab print("ab")\\
+\tab if not(a and b) == (not a or not b): \\
+\tab \tab print("cd")\\
+\tab if not a and b:\\
+\tab \tab print("ef")\\
+\tab else:\\
+\tab \tab print("gh")\\
+\end{tabular}
+}
+\hspace{2.5 cm}
+\begin{tabular}{r}
+     \fbox{\rule{2in}{0pt}\rule[14ex]{0pt}{4ex}}
+\end{tabular}
+\subquestion{4}
+What is the output of the following code?\\
+\texttt{
+\begin{tabular}{l}
+\\
+\tab def d(p): \\
+\tab \tab return p * 2 \\
+\tab def t(p):\\
+\tab \tab return p * 3\\ 
+\tab x = 2\\
+\tab print(x)\\
+\tab x = d(x)\\
+\tab print(x)\\
+\tab x = t(x)\\
+\tab print(x)\\
+\tab x = d(x)\\
+\tab print(x)\\
+\end{tabular}
+}
+\hspace{5.4cm}
+\begin{tabular}{l}
+ \fbox{\rule{2in}{0pt}\rule[14ex]{0pt}{4ex}}
+\end{tabular}
+\newpage
+\subquestion{5}Which of the following are valid Python Strings? (choose all that are valid)
+\begin{center}
+    \begin{tabular}{@{}r c c@{}}
+        & & \textbf{Validity (Yes/No)} \\[3ex]
+
+        \texttt{"hello, world!\textquotesingle} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}} \\[3ex]
+
+        \texttt{\textquotesingle hello, \textquotesingle world!\textquotesingle} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}}\\[3ex]
+
+        \texttt{\textquotesingle hello, world!\textquotesingle} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}}\\[3ex]
+
+        \texttt{\textquotesingle\textquotesingle\textquotesingle hello, world!\textquotesingle\textquotesingle\textquotesingle} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}}\\[3ex]
+        
+        \texttt{\textquotesingle\textquotesingle\textquotesingle hello, \textquotesingle world!\textquotesingle\textquotesingle\textquotesingle} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}}\\[3ex]
+
+    \end{tabular}
+\end{center}
+\subquestion{4}Which variable names are legitimate in Python? (choose all that are valid)
+\begin{center}
+    \begin{tabular}{@{}r c c@{}}
+        & & \textbf{Validity (Yes/No)} \\[3ex]
+
+        \texttt{a\_variable} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}} \\[3ex]
+
+        \texttt{10\_variable} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}}\\[3ex]
+
+        \texttt{variable\_*} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}}\\[3ex]
+
+        \texttt{\_variable} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-0.5ex]{0pt}{3ex}}\\[3ex]
+
+    \end{tabular}
+\end{center}
+\subquestion{3}What is the output of the following code?\\
+\texttt{
+\begin{tabular}{l}
+\\
+\tab a = 15\\
+\tab b = 3\\
+\tab c = 5\\
+\tab while(a > c): \\
+\tab \tab print(a, c)\\
+\tab \tab c = c	+ b\\
+\tab \tab a = a - 2\\
+\tab print(b)\\
+\end{tabular}
+}
+\hspace{6.2cm}
+\begin{tabular}{r}
+     \fbox{\rule{2in}{0pt}\rule[14ex]{0pt}{4ex}}
+\end{tabular}
+\subquestion{4}
+What is the output of the following code?\\
+\texttt{
+\begin{tabular}{l}
+\tab a = [i*i for i in range(6)]\\ 
+\tab print(a)\\
+\end{tabular}
+} 
+\hspace{1 cm}
+\begin{tabular}{l}
+     \fbox{\rule{3in}{0pt}\rule[10ex]{0pt}{4ex}}
+\end{tabular}
+\subquestion{3}What is the output of the following code?\\
+\texttt{
+\begin{tabular}{l}
+\tab line =	\textquotesingle A\textquotesingle\\
+\tab for ch in [\textquotesingle a\textquotesingle, \textquotesingle b\textquotesingle, \textquotesingle c\textquotesingle]:\\
+\tab \tab line = ch	+ line + ch\\
+\tab \tab print(line)
+\end{tabular}
+}
+\hspace{4.2cm}
+\begin{tabular}{r}
+     \fbox{\rule{2in}{0pt}\rule[14ex]{0pt}{4ex}}
+\end{tabular}
+\subquestion{4} What is the output the following code for \texttt{test(1)} and \texttt{test(5)}?\\
+\texttt{
+\tab def test(k):\\
+\tab \tab t = "The quick brown fox jumps over the lazy dog"\\
+\tab \tab for i in range(k):\\
+\tab \tab \tab t = t[t.find(" ")+1:]\\
+\tab \tab print(t)\\
+}
+\begin{center}
+    \begin{tabular}{@{}r c c @{}}
+        \texttt{test(1)} & $\rightarrow$ &
+        \fbox{\rule{1.5in}{0pt}\rule[-1.5ex]{0pt}{4ex}} \\[3ex]
+
+        \texttt{test(5)} & $\rightarrow$ &
+        \fbox{\rule{1.5in}{0pt}\rule[-1.5ex]{0pt}{4ex}} \\[3ex]
+\end{tabular}
+\end{center}
+
+\subquestion{5}
+Write down the output of each of the following lines of code.\\
+\begin{center}
+    \begin{tabular}{@{}r c c @{}}
+        \texttt{print(type((1)))} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-1.5ex]{0pt}{3ex}} \\[3ex]
+        
+        \texttt{print(type((1,)))} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-1.5ex]{0pt}{3ex}} \\[3ex]
+        
+        \texttt{print(type([1]))} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-1.5ex]{0pt}{3ex}} \\[3ex]
+        
+        \texttt{print(type(str(1)))} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-1.5ex]{0pt}{3ex}} \\[3ex]
+        
+         \texttt{print(type(1/2))} & $\rightarrow$ &
+        \fbox{\rule{1in}{0pt}\rule[-1.5ex]{0pt}{3ex}} \\[3ex]
+\end{tabular}
+\end{center}
+\subquestion{3}
+What is the output of the following code?\\
+\texttt{
+\begin{tabular}{l}
+\tab x = 5\\
+\tab def mult(w, z):\\
+\tab \tab x = w * z\\
+\tab \tab return x\\
+\tab print(mult(5, 10))\\
+\tab print(x)\\
+\tab x = mult(5, 10)\\
+\tab print(x)
+\end{tabular}
+}
+\hspace{5.6cm}
+\begin{tabular}{l}
+ \fbox{\rule{2in}{0pt}\rule[14ex]{0pt}{4ex}}
+\end{tabular}
+\question{5}
+Write a portion of a Python program that prints the numbers from 1 to 100. But for multiples of three print \texttt{"Fizz"} instead of the number and for the multiples of five print \texttt{"Buzz"}. For numbers which are multiples of both three and five print \texttt{"FizzBuzz"}.\\
+\newpage
+\question{5}
+Write a function \texttt{compare} that has two arguments and returns a -1, 0, or 1 depending on whether the first argument comes before, or is equal to, or comes after the second argument. You can safely assume that the arguments are comparable by logical operators. Here are a few examples:\\
+\noindent
+    \begin{tabular}{@{}r c c@{}}
+        & & \textbf{Returns} \\[2ex]
+
+        \texttt{compare("abc", "abc")} & $\rightarrow$ &
+        \fbox{0} \\[3ex]
+
+        \texttt{compare("ab", "b")} & $\rightarrow$ &
+        \fbox{-1}\\[3ex]
+
+        \texttt{compare("abd", "abc")} & $\rightarrow$ &
+        \fbox{1}\\[3ex]
+
+        \texttt{compare("abcde", "abcd")} & $\rightarrow$ &
+        \fbox{1}\\[3ex]
+
+    \end{tabular}
+    \begin{tabular}{l}
+     \fbox{\rule{3.5in}{0pt}\rule[50ex]{0pt}{4ex}}
+
+    \end{tabular}
+
+\question{5}
+What is the output of the following code?\\
+\texttt{
+\tab for i in range(3):\\
+\tab \tab for j in range(2):\\
+\tab \tab \tab print(\textquotesingle The values are, i: \textquotesingle + str(i) + \textquotesingle \thickspace j: \textquotesingle + str(j))
+}
+\newpage
+
+\question{5}
+Write a function called \texttt{list\_sum} that takes a list of integers \texttt{x} as an argument and returns the sum of the integers in the list. You may not use built\_in function \texttt{sum}. Include a docstring describing the purpose of the function. Some sample test cases are given below.\\
+\begin{center}
+    \begin{tabular}{c|c}
+        Argument & Return \\
+        \hline
+        [1, 2, 3] & 6 
+    \end{tabular}
+\hspace{1 cm}
+    \begin{tabular}{c|c}
+        Argument & Return \\
+        \hline
+        [-1, 1] & 0 
+    \end{tabular}
+\hspace{1 cm}    
+      \begin{tabular}{c|c}
+        Argument & Return \\
+        \hline
+        [-1, -2, -3] & -6 
+    \end{tabular}
+ \end{center}
+\newpage
+
+\question{5}[EXTRA CREDIT]
+Write a program that gets an integer $n \geq 1$ from the input and prints an  $n \times n$ empty square in the output. Below is an example output for $n = 4$.
+
+\begin{center}
+\begin{BVerbatim}
+****
+*  *
+*  *
+****
+\end{BVerbatim}
+\end{center}
+\newpage
+
+
+\newpage
+
+\newpage
+
+
+\begin{center}\textbf{On this page, please write nothing except your name and student number.}
+\end{center}
+\vstretch
+\begin{center}\large
+\begin{tabular}{rl}
+    \strong{Student Number:} & \studentnumberboxes \\[2ex]
+    \strong{Last (Family) Name(s):} & \urule{4in} \\[2ex]
+    \strong{First (Given) Name(s):} & \urule{4in} \\[2ex]
+\end{tabular}
+\end{center}
+\vstretch
+\fi%condensed
+\fi%solutions
+% Foot for last page of test paper to indicate total marks.
+\cfoot{{\large Total Marks = \thetotalmarks}}%
+% Labels for marks and last question number.
+\addtocounter{totalmarks}{-1}\refstepcounter{totalmarks}\label{TotalMarks}%
+\addtocounter{bonusmarks}{-1}\refstepcounter{bonusmarks}\label{BonusMarks}%
+\addtocounter{questionnumber}{-1}\refstepcounter{questionnumber}%
+\label{LastQN}%
+% Foot for last page of test paper.
+\rfoot{{\scshape\small End of \ifsolutions\ifcondensed
+    Solutions\else Marking Scheme\fi\else \testhead\fi}}%
+%%}}%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Last Page %%
+
+
+
+\end{document}
+% vim:foldmarker=%%{{%%,%%}}%%:foldmethod=marker

@@ -1,0 +1,833 @@
+\documentclass[11pt,twoside]{article}
+
+\usepackage{style}
+\usepackage[hmargin=.75in,vmargin=1in]{geometry}
+\usepackage{fancyhdr,lastpage,multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{comment}
+\usepackage{listings}
+
+\graphicspath{images}
+\flushbottom
+\allowdisplaybreaks
+\pagestyle{fancyplain}
+\let\headrule=\empty
+\let\footrule=\empty
+\ifsolutions
+\lhead{{\bfseries \session}}\else
+\lhead[]{{\bfseries \session}}\fi
+\ifsolutions
+\chead{{\bfseries\large \testhead\ ---
+    \ifcondensed Solutions\else Marking Scheme\fi}}\else
+\chead
+   [{\slshape\large }]
+   {{\bfseries\large \testhead}}\fi
+\ifsolutions
+\rhead{{\bfseries \courseno}}\else
+\rhead[]{{\bfseries \courseno}}\fi
+\lfoot{{Page \thepage\ of \pageref{LastPage}}}
+\cfoot[]{\ifsolutions\else\fancyplain{{\slshape\Large Good Luck!}}
+   {}\fi}
+\rfoot[{\scshape\small cont'd$\ldots$}]{{\scshape\small over$\ldots$}}
+
+\newif\ifanswers
+\answersfalse % \answerstrue % or 
+%\answerstrue
+
+\begin{document}
+
+%% Cover Page %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%{{%%
+\newpage
+\thispagestyle{plain}
+\begin{center}
+\large
+\begin{tabular}{@{}rl@{}}
+        Duration: & \strong{180 minutes} \\
+\end{tabular}
+\end{center}
+\vstretch
+\begin{center}
+\large
+\begin{tabular}{rl}
+    \strong{Student Number:} & \studentnumberboxes \\[2ex]
+    \strong{Last (Family) Name(s):} & \urule{4in} \\[2ex]
+    \strong{First (Given) Name(s):} & \urule{4in} \\[2ex]
+\end{tabular}
+\end{center}
+\vstretch
+\begin{center}
+\Large
+\rule[.1875\baselineskip]{\textwidth}{1pt}\\
+    \altemph{Do \strong{not} turn this page
+    until you have received the signal to start.} \\
+    In the meantime,
+    please read the instructions below \altemph{carefully}.
+\rule[.1875\baselineskip]{\textwidth}{1pt}\\
+\end{center}
+\vstretch
+\begin{center}
+\parbox{5in}{
+    \qquad
+    This exam consists of \ref{LastQN} {questions\fi} on
+    \pageref{LastPage} {pages}
+    (including this one), printed on both sides of the paper.
+    \altemph{When you receive the signal to start,
+    please make sure that your copy of the test is complete,
+    fill in the identification section above and
+    write your name on the back of the last page.}
+    \qquad
+    
+    \textbf{Answer each question directly on the test paper, in the space provided. DUE TO GRADESCOPE LIMITATIONS, ANSWERS PROVIDED OUTSIDE OF THE SPACE PROVIDED, E.G. ON BACK OF PAPER OR ON ADDITIONAL SHEETS OF PAPER, WILL NOT BE GRADED UNLESS YOU HAVE A SPECIFIC ACCOMMODATION TO PERMIT THIS.}
+    \qquad
+    
+    Write up your solutions carefully!
+    In particular, use notation, terminology, and syntax correctly and
+    explain what you are trying to do ---
+    part marks \altemph{will} be given for showing that
+    you know the general structure of an answer,
+    even if your solution is incomplete.
+    \qquad
+    
+    %If you are unable to answer a question (or part),
+    %you will get 10\% of the marks for that question (or part)
+    %if you write ``I don't know'' and nothing else ---
+    %you will \altemph{not} get those marks
+    %if your answer is completely blank, or
+    %if it contains contradictory statements
+    %(such as ``I don't know'' followed or preceded by
+    %parts of a solution that have not been crossed off).
+}%parbox
+\hstretch
+\markingguide
+\end{center}
+\newpage
+
+\question{21}
+For each of the following questions, circle T (true) or F (false).\\
+\begin{itemize}[label={T \ \ F \tab}, leftmargin=*]
+
+    \item[T \ \ F] The expression \texttt{7 // 2} results in the float \texttt{3.5}.
+    \ifanswers \textbf{F} (it performs integer division, resulting in the integer \texttt{3}) \fi
+    
+    \item[T \ \ F] Tuples are defined using square brackets \texttt{[]} and are mutable.
+    \ifanswers \textbf{F} (Tuples use parentheses \texttt{()} and are immutable) \fi
+    
+    \item[T \ \ F] The type of \texttt{False} is bool (boolean).
+    \ifanswers \textbf{T} \fi
+    
+    \item[T \ \ F] If \texttt{key} is not in a dictionary \texttt{my\_dict} the expression \texttt{my\_dict[key]} results in \texttt{None}.
+    \ifanswers \textbf{F} (It will raise a \texttt{KeyError}) \fi
+    
+    \item[T \ \ F] The slice \texttt{s[-1]} for \texttt{s = "Python"} will result in \texttt{"n"}.
+    \ifanswers \textbf{T} \fi
+    
+    \item[T \ \ F] A \texttt{set} in Python can contain duplicate elements.
+    \ifanswers \textbf{F} (Sets only store unique elements) \fi
+    
+    \item[T \ \ F] The \texttt{continue} statement will terminate the entire loop it is in, causing execution to move past the loop.
+    \ifanswers \textbf{F} (It skips the rest of the current iteration and moves to the next) \fi
+    
+    \item[T \ \ F] The expression \texttt{[x*x for x in range(3)]} will produce the list \texttt{[0, 1, 4]}.
+    \ifanswers \textbf{T} \fi
+    
+    \item[T \ \ F] The \texttt{finally} block in a \texttt{try/except/finally} statement executes only if an exception occurs.
+    \ifanswers \textbf{F} (It always executes, regardless of whether an exception occurred) \fi
+    
+    \item[T \ \ F] The method \texttt{"a,b,c".split(',')} returns the list \texttt{['a', 'b', 'c']}.
+    \ifanswers \textbf{T} \fi
+    
+    \item[T \ \ F] The expression \texttt{10 \% 3} (modulo operator) evaluates to \texttt{1}.
+    \ifanswers \textbf{T} \fi
+    
+    \item[T \ \ F] \texttt{print} is a builtin  function (in Python3).
+    \ifanswers \textbf{T} (It requires parentheses, e.g., \texttt{print("hello")}) \fi
+    
+    \item[T \ \ F] The statement \texttt{x = [1, 2, 3]} creates a list.
+    \ifanswers \textbf{T} \fi
+    
+    \item[T \ \ F] The \texttt{==} operator checks for value identity, that is if two variables refer to the same object in memory.
+    \ifanswers \textbf{F} (\texttt{is} checks for identity/memory location) \fi
+
+    \item[T \ \ F] \texttt{(5 \% 2 == 0 and 4 > 3) or (3**2 <= 9)}
+    \ifanswers \textbf{T} \fi
+    
+    \item[T \ \ F] In an \texttt{if/elif/else} chain, it is possible for both the \texttt{if} block and an \texttt{elif} block to execute.
+    \ifanswers \textbf{F} (Only one block in the entire chain will execute) \fi
+    
+    \item[T \ \ F] The method \texttt{my\_list.pop()} removes and returns the first item from a list by default.
+    \ifanswers \textbf{F} (It removes and returns the *last* item by default) \fi
+    
+    \item[T \ \ F] The statement \texttt{import math} makes all functions from the math module available without a prefix.
+    \ifanswers \textbf{F} (You must use the prefix, e.g., \texttt{math.sqrt(4)}. \texttt{from math import *} would do this) \fi
+    
+    \item[T \ \ F] The statement \texttt{s = "hello"} followed by \texttt{s[0] = "H"} will change the string \texttt{s} to \texttt{"Hello"}.
+    \ifanswers \textbf{F} (Strings are immutable and do not support item assignment. This raises a \texttt{TypeError}) \fi
+
+    \item[T \ \ F] The loop \texttt{for i in range(1, 5):} will iterate through the values 1, 2, 3, 4.
+    \ifanswers \textbf{T} \fi
+
+    \item[T \ \ F] A correct way to check if a key, \texttt{k}, exists in a dictionary, \texttt{my\_dict}, is using \texttt{if k in my\_dict}.
+    \ifanswers \textbf{T} \fi
+
+
+\end{itemize}
+\newpage
+
+\newpage
+
+
+% L2/l3
+
+% Test: 
+%* Operators
+%* Booleans
+%* Logical operators
+%* Order of operations
+
+\question{2} What is the value and type of x?
+\begin{lstlisting}
+x = 19 // 5
+\end{lstlisting}
+\ifanswers
+\textbf{Value: 3 }
+\textbf{Type: int, integer or class int (not picky about spelling or capitals)}
+\fi
+\vspace{\stretch{1}}
+
+% L4
+% Conditional control flow:
+% If statements
+% Looping control flow:
+%   While loops 
+%   For loops
+
+\question{7}
+
+\subquestion{4} What is the value of x?
+\begin{lstlisting}
+x = []
+for i in range(3, 5): 
+  for j in range(2, 4):
+    x.append(i - j)
+\end{lstlisting}
+\ifanswers
+\textbf{[ 1, 0, 2, 1 ]}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{3} What is the output of this code?
+\begin{lstlisting}
+for i in range(10, 0, -1):
+    if i % 3 == 0:
+        print(i, end=' ')
+\end{lstlisting}
+\ifanswers
+\textbf{9 6 3}
+\fi
+\vspace{\stretch{1}}
+
+
+\newpage
+
+\question{11}
+\subquestion{2} What is a logical expression and why are they useful in Python?
+\vspace{\stretch{1}}
+\ifanswers
+\textbf{A logical expression evaluates to either True or False and is composed of boolean values/sub-expressions and logical/comparison operations. Logical expressions are useful for determining control flow (making decisions) through a Python program.
+(There are several reasonable ways to word this, so be generous and fair in evaluating this!)}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{4} Write a function count\_up(n) that uses a while loop to print all integers from 1 to n (inclusive), with each number on a new line. The function should not return anything. Assume n is a positive integer.
+\ifanswers
+\textbf{Rubric: 1pt for correct function definition, 1pt for using a while loop properly, 2pts for correct logic/implementation.}
+\begin{lstlisting}
+def count_up(n):
+    """
+    Print all integers from 1 up to n (inclusive).
+    
+    Args:
+        n: A positive integer to start counting from
+    """
+    i = 1
+    while i <= n:
+        print(i)
+        i += 1  # Increment i
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\vspace{\stretch{1}}
+
+\newpage
+
+\subquestion{5} Write a function, min\_three, that takes three numerical arguments a, b, and c, and returns the minimum. You may NOT use the built-in min function. Include a docstring and comments. 
+\ifanswers
+\textbf{Rubric: 0.5pt for a correct function definition, 0.5pt for including a reasonable docstring, 1pt for comments, 3pt for correct implementation. Could sort a list and return the min value alternatively}
+\begin{lstlisting}
+def min_three(a, b, c):
+    """
+    Get the minimum of three numbers.
+
+    Returns:
+        the minimum of three numbers
+    """
+    if a <= b and a <= c:
+        return a
+    if b <= a and b <= c:
+        return b
+    assert c <= a and c <= b # sanity check, not needed
+    return c
+
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\vspace{\stretch{1}}
+
+\newpage
+
+
+% L6
+% Functions, namespaces and scope
+% PEP 8 (v. briefly)
+% A revisit to debugging, now that we're writing longer programs
+% The concept of unit-testing
+
+\question{5}
+
+\subquestion{3} The following function has a bug. 
+Identify the bug, describe the kind of error it creates, and explain how to fix it.
+\begin{lstlisting}
+def sum_positives(numbers):
+    """Returns the sum of all positive numbers in the list."""
+    total = 0
+    for num in numbers:
+        if num > 0:
+            total += num
+        return total
+
+# Example usage:
+print(sum_positives([1, 2, 3, 4])) # Should print 10
+\end{lstlisting}
+\ifanswers
+\textbf{Bug: The \texttt{return} statement is indented inside the loop.
+Type of bug: This is a logical (aka semantic) error.
+Fix: Unindent the \texttt{return total} line so it aligns with the \texttt{for} statement and executes after the loop completes.
+(1pt for identifying the bug, 2pts for correct fix)}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} What is the output of the following code? Explain what this demonstrates about the difference between local and global variables.
+
+\begin{lstlisting}
+def update_score(score):
+    score += 10
+    print("Inside function:", score)
+
+score = 50
+update_score(score)
+print("Outside function:", score)
+\end{lstlisting}
+\ifanswers
+\textbf{Output:}
+\begin{lstlisting}
+Inside function: 60
+Outside function: 50
+\end{lstlisting}
+\textbf{
+This demonstrates that function arguments are local variables. Changing the value of \texttt{score} inside the function does not affect the variable \texttt{score} in the global scope. (1pt for correct output, 1pt for explanation)
+}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L7
+% Strings
+\question{3}
+\subquestion{1} What gets printed to the screen?
+\begin{lstlisting}
+print("No" + "!" * 3 + "Way")
+\end{lstlisting}
+\ifanswers
+\textbf{Output: (concatenation order matters)}
+\begin{lstlisting}
+No!!!Way
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{1} What is the value of result?
+\begin{lstlisting}
+text = "UNIVERSITY"
+result = text[3:7].lower()
+\end{lstlisting}
+\ifanswers
+\textbf{vers} 
+% text[3] is 'v', text[4] is 'e', text[5] is 'r', text[6] is 's'. Stop at 7.
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{1} What is the output of the following?:
+\begin{lstlisting}
+item = "Apple"
+cost = 2
+qty = 3
+print(f"Total: {qty} {item}s cost ${cost * qty}")
+\end{lstlisting}
+\ifanswers
+\textbf{Total: 3 Apples cost \$6}
+\fi
+\vspace{\stretch{1}}
+\newpage
+
+% L8
+% break statement
+% continue statement
+\question{4}
+\subquestion{2} What is the output of the following code?
+\begin{lstlisting}
+for i in range(5):
+    if i % 2 == 0:
+        continue
+    print(i, end=" ")
+\end{lstlisting}
+\ifanswers
+\textbf{1 3}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} What is the value of `numbers` after this code executes? Write out the list.
+\begin{lstlisting}
+numbers = []
+for i in range(1, 10):
+    if i * i > 20:
+        break
+    numbers.append(i)
+\end{lstlisting}
+\ifanswers
+\textbf{[1, 2, 3, 4]}
+% 1*1=1 (ok), 2*2=4 (ok), 3*3=9 (ok), 4*4=16 (ok), 5*5=25 (>20, break)
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+%Odds and ends - abbreviated assignment
+% L11
+% Pass
+% None
+% List comprehensions
+% Is vs. ==
+% Iterables vs. lists
+% Modules:
+\question{4}
+\subquestion{2} What is the output of the following code?
+\begin{lstlisting}
+list_a = [1, 2, 3]
+list_b = [1, 2, 3]
+print(list_a == list_b)
+print(list_a is list_b)
+\end{lstlisting}
+\ifanswers
+\textbf{True} 
+\textbf{False} 
+\textbf{(1pt for True: lists have same value. 1pt for False: lists are different objects in memory)}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} Complete the code below by replacing ??? with a list comprehension that generates a list of the lengths of the words in `words`, but only for words that start with "a".
+\begin{lstlisting}
+words = ["apple", "banana", "avocado", "cherry"]
+lengths = [????]
+# Result should be [5, 7]
+\end{lstlisting}
+\ifanswers
+\textbf{lengths = [len(w) for w in words if w[0] == "a"]}
+\textbf{(1pt for correct transformation `len(w)`, 1pt for correct filter `if`)}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L17 - dictionaries / sets
+\question{4}
+\subquestion{2} What is the output of the following code?
+\begin{lstlisting}
+inventory = {"apples": 10, "bananas": 5}
+inventory["oranges"] = 8
+print(len(inventory))
+print(inventory.get("bananas"))
+\end{lstlisting}
+\ifanswers
+\textbf{Output:}
+\begin{lstlisting}
+3
+5
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} What is the value of \texttt{result}?
+\begin{lstlisting}
+numbers = [1, 2, 2, 3, 4, 4, 4]
+result = set(numbers)
+\end{lstlisting}
+\ifanswers
+\textbf{\{1, 2, 3, 4\}} 
+\textbf{(Sets automatically remove duplicates. Order does not matter for grading sets)}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L12 - Files
+\question{5} Write a function called \texttt{load\_names} that takes a file name (as a string). You can assume the file contains one name per line. The function should return the names in the file as a list of strings. 
+
+\textbf{Important:} You must remove the newline character (\texttt{\textbackslash n}) from the end of each name.
+
+For example, if a file named \texttt{class\_roster.txt} contains:
+\begin{lstlisting}
+Alice
+Bob
+Charlie
+\end{lstlisting}
+
+The function call \texttt{load\_names("class\_roster.txt")} should return:
+\begin{lstlisting}
+["Alice", "Bob", "Charlie"]
+\end{lstlisting}
+
+Make sure to properly open and close the file in your implementation.
+
+\ifanswers
+\textbf{Rubric}
+\begin{itemize}
+    \item \textbf{Defines function name and parameters correctly (1pt)}
+    \item \textbf{Correctly opens file for reading (mode 'r' or default) (1pt)}
+    \item \textbf{Correctly closes file either with 'with' statement or explicit close (1pt)}
+    \item \textbf{Iterates over the file/reads lines (1pt)}
+    \item \textbf{Correctly strips newlines using .strip() or slice (1pt)}
+\end{itemize}
+
+\begin{lstlisting}
+def load_names(file_name):
+    """
+    Reads names from a file into a list, removing newlines.
+    """
+    names = []
+    with open(file_name, 'r') as f:
+        for line in f:
+            # line.strip() removes the newline character
+            names.append(line.strip()) 
+    return names
+\end{lstlisting}
+
+\begin{lstlisting}
+# Alternative solution using list comprehension
+def load_names(file_name):
+    with open(file_name, 'r') as f:
+        return [line.strip() for line in f.readlines()]
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\newpage
+
+% L20-22 - Classes
+\question{16}
+\subquestion{6} Define a class called \texttt{Hero} with three attributes (instance variables): \texttt{name}, \texttt{character\_class} (e.g., "Warrior", "Rogue"), and \texttt{health}. Implement one method called \texttt{show\_status}, which prints the values of the attributes in the format shown below. 
+
+Give the constructor the following default values: empty string for name, the string "Novice" for character\_class, and the integer 100 for health. The following code should work:
+
+\begin{lstlisting}
+player = Hero("Aragorn", "Ranger", 150)
+player.show_status()
+\end{lstlisting}
+Results in the output:
+\begin{lstlisting}
+Name: Aragorn
+Class: Ranger
+Health: 150
+\end{lstlisting}
+
+\ifanswers
+\textbf{Rubric}
+\begin{itemize}
+    \item \textbf{Defines class using class keyword and name (1pt)}
+    \item \textbf{Defines \_\_init\_\_ method with correct arguments (1pt)}
+    \item \textbf{Correctly uses default argument values (1pt)}
+    \item \textbf{Creates instance variables in \_\_init\_\_ (1pt)}
+    \item \textbf{Correctly defines show\_status function (1pt)}
+    \item \textbf{Reasonably prints attributes (1pt)}
+\end{itemize}
+\begin{lstlisting}
+class Hero:
+    def __init__(self, name="", character_class="Novice", health=100):
+        self.name = name
+        self.character_class = character_class
+        self.health = health
+        
+    def show_status(self):
+        print(f"Name: {self.name}")
+        print(f"Class: {self.character_class}")
+        print(f"Health: {self.health}")
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\newpage
+
+\subquestion{3} Extend the \texttt{Hero} class by implementing the special string representation method such that the following usage:
+\begin{lstlisting}
+player = Hero("Aragorn", "Ranger", 150)
+print(player)
+\end{lstlisting}
+Results in the output:
+\begin{lstlisting}
+[Ranger] Aragorn: 150 HP
+\end{lstlisting}
+There is no need to rewrite the whole class definition, just the appropriate method.
+\ifanswers
+\textbf{Proposed rubric}
+\begin{itemize}
+    \item \textbf{Correctly defines \_\_str\_\_(self): method (1 pts)}
+    \item \textbf{Returns a string (1pt)}
+    \item \textbf{Creates correct string format (1pt)}
+\end{itemize}
+\begin{lstlisting}
+def __str__(self):
+    return f"[{self.character_class}] {self.name}: {self.health} HP"
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{3} Use inheritance to create a child class of \texttt{Hero} called \texttt{Wizard}. The \texttt{Wizard} class adds a \texttt{mana} attribute with a default value of 50 to the constructor. You do not need to alter the \texttt{show\_status} method. Call the parent constructor within the new constructor. The following usage should work:
+\begin{lstlisting}
+merlin = Wizard("Merlin", "Mage", 80, mana=200)
+print(merlin.mana)
+\end{lstlisting}
+Resulting in it printing `200`. 
+\ifanswers
+\begin{itemize}
+    \item \textbf{Correctly defines Wizard Class with inheritance from Hero (1 pts)}
+    \item \textbf{Calls parent constructor (either super or by calling the method of the class directly (1pt)}
+    \item \textbf{Adds mana instance variable (1pts)}
+\end{itemize}
+\begin{lstlisting}
+class Wizard(Hero):
+    def __init__(self, name="", character_class="Novice", health=100, mana=50):
+        super().__init__(name, character_class, health)
+        self.mana = mana
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\newpage
+
+\subquestion{2} When should you consider using inheritance instead of composition in designing classes?
+\ifanswers
+\textbf{Inheritance is used for "is-a" relationships. For example, a "Wizard" is a type of "Hero". It allows the child class to inherit attributes and methods from the parent, facilitating code reuse and polymorphism. (2pts)}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} When should you consider using composition instead of inheritance in designing classes?
+\ifanswers
+\textbf{Composition is used for "has-a" relationships. For example, the Hero class has a health attribute. Composition allows you to build complex objects by combining simpler ones. (2pts)}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L5
+% Function definitions and function calls
+% Docstrings
+% Return values
+% The stack: complex control flow: functions calling each other
+% Recursion
+% Nested functions
+% Functions as arguments
+
+\question{7}
+
+\subquestion{3} What is the output of this code?
+\begin{lstlisting}
+def factorial_skip(n):
+    """Recursive calculation."""
+    if n <= 1:
+        return 1
+    i = n * factorial_skip(n - 2)
+    print(i)
+    return i
+    
+factorial_skip(6)
+\end{lstlisting}
+\ifanswers
+\begin{lstlisting}
+2
+8
+48
+\end{lstlisting}
+% 6 * 4 * 2 * 1 = 48
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} What is the output of the following code?
+\begin{lstlisting}
+pairs = [(1, 10), (3, 2), (2, 5)]
+# Sort using a lambda function as the key
+pairs.sort(key=lambda x: x[1])
+print(pairs)
+\end{lstlisting}
+\ifanswers
+\textbf{[(3, 2), (2, 5), (1, 10)]}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+\subquestion{2} Complete the function below by replacing ???? with code that uses the function \texttt{check} to filter the list \texttt{items}. It should return a new list containing only the elements for which \texttt{check} returns \texttt{True}.
+\begin{lstlisting}
+def filter_items(check, items):
+    """
+    Return a list of items for which the function 'check' 
+    returns True.
+    """
+    return ????
+    
+# Example usage:
+# filter_items(lambda x: x > 0, [-1, 0, 1, 2]) returns [1, 2]
+\end{lstlisting}
+\ifanswers
+\textbf{return [item for item in items if check(item)]}
+
+Alternatively:
+    result = []
+    for item in items:
+        if check(item):
+            result.append(item)
+    return result
+\fi
+\vspace{\stretch{1}}
+
+% L19 - yield keyword
+
+\question{3}[EXTRA CREDIT] Write a generator function \texttt{prefixes} that takes a string as input and uses the \textbf{yield} keyword to generate all prefixes of that string, starting from the first character up to the full string.
+
+\begin{lstlisting}
+for p in prefixes("Cloud"):
+    print(p)
+\end{lstlisting}
+Produces the output: 
+\begin{lstlisting}
+C
+Cl
+Clo
+Clou
+Cloud
+\end{lstlisting}
+
+\ifanswers
+\textbf{Rubric}
+\begin{itemize}
+    \item \textbf{Correctly specifies the function definition. 1pt}
+    \item \textbf{Correctly loops through the length of the string. 1pt}
+    \item \textbf{Correctly yields the string slice (prefix) at each step. 1pts}
+\end{itemize}
+
+\begin{lstlisting}
+def prefixes(text):
+    """Yields increasingly long slices of the input string."""
+    for i in range(1, len(text) + 1):
+        # Yield slice from start to current index i
+        yield text[:i]
+\end{lstlisting}
+\fi
+
+\vspace{\stretch{1}}
+
+\newpage
+
+% Exceptions
+
+\question{6} [EXTRA CREDIT] You are processing a list of survey results where some data is corrupted. Write a function \texttt{sum\_valid\_scores(data\_list)} that takes a list of strings as input.
+
+The function should iterate through the list and sum all the strings that can be successfully converted to integers. If a string is not a valid integer, use \textbf{exception handling} to catch the error, print "Skipping invalid entry", and continue to the next item without crashing. Return the final total.
+
+Example usage:
+\begin{lstlisting}
+scores = ["10", "20", "oops", "5", "N/A"]
+total = sum_valid_scores(scores)
+print(total)
+\end{lstlisting}
+Output:
+\begin{lstlisting}
+Skipping invalid entry
+Skipping invalid entry
+35
+\end{lstlisting}
+
+\ifanswers
+\textbf{Rubric:}
+\begin{itemize}
+    \item \textbf{1 pt for function definition and initializing accumulator}
+    \item \textbf{1 pt for iterating through the list}
+    \item \textbf{1 pt for placing the conversion/addition inside a try block}
+    \item \textbf{1 pt for correctly catching ValueError (or bare except)}
+    \item \textbf{1 pt for handling the error (print) and ensuring the loop continues}
+    \item \textbf{1 pt for returning the correct sum}
+\end{itemize}
+
+\begin{lstlisting}
+def sum_valid_scores(data_list):
+    """Sums valid integers from a list of strings, ignoring errors."""
+    total = 0
+    for item in data_list:
+        try:
+            # Try to convert and add
+            number = int(item)
+            total += number
+        except ValueError:
+            # Handle cases like "oops" or "N/A"
+            print("Skipping invalid entry")
+            
+    return total
+\end{lstlisting}
+\fi
+
+\vspace{\stretch{1}}
+\newpage
+
+
+
+\begin{center}\textbf{On this page, please write nothing except your name and student number.}
+\end{center}
+\vstretch
+\begin{center}\large
+\begin{tabular}{rl}
+    \strong{Student Number:} & \studentnumberboxes \\[2ex]
+    \strong{Last (Family) Name(s):} & \urule{4in} \\[2ex]
+    \strong{First (Given) Name(s):} & \urule{4in} \\[2ex]
+\end{tabular}
+\end{center}
+\vstretch
+\fi%condensed
+\fi%solutions
+% Foot for last page of test paper to indicate total marks.
+\cfoot{{\large Total Marks = \thetotalmarks}}%
+% Labels for marks and last question number.
+\addtocounter{totalmarks}{-1}\refstepcounter{totalmarks}\label{TotalMarks}%
+\addtocounter{bonusmarks}{-1}\refstepcounter{bonusmarks}\label{BonusMarks}%
+\addtocounter{questionnumber}{-1}\refstepcounter{questionnumber}%
+\label{LastQN}%
+% Foot for last page of test paper.
+\rfoot{{\scshape\small End of \ifsolutions\ifcondensed
+    Solutions\else Marking Scheme\fi\else \testhead\fi}}%
+%%}}%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Last Page %%
+
+
+
+\end{document}
+% vim:foldmarker=%%{{%%,%%}}%%:foldmethod=marker

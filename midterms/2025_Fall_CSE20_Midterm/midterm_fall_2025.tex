@@ -1,0 +1,305 @@
+\documentclass[11pt,twoside]{article}
+
+\usepackage{style}
+\usepackage[hmargin=.75in,vmargin=1in]{geometry}
+\usepackage{fancyhdr,lastpage,multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{comment}
+\usepackage{listings}
+
+\graphicspath{images}
+\flushbottom
+\allowdisplaybreaks
+\pagestyle{fancyplain}
+\let\headrule=\empty
+\let\footrule=\empty
+\if-solutions
+\lhead{{\bfseries \session}}\else
+\lhead[]{{\bfseries \session}}\fi
+\ifsolutions
+\chead{{\bfseries\large \testhead\ ---
+    \ifcondensed Solutions\else Marking Scheme\fi}}\else
+\chead
+   [{\slshape\large }]
+   {{\bfseries\large \testhead}}\fi
+\ifsolutions
+\rhead{{\bfseries \courseno}}\else
+\rhead[]{{\bfseries \courseno}}\fi
+\lfoot{{Page \thepage\ of \pageref{LastPage}}}
+\cfoot[]{\ifsolutions\else\fancyplain{{\slshape\Large Good Luck!}}
+   {}\fi}
+\rfoot[{\scshape\small cont'd$\ldots$}]{{\scshape\small over$\ldots$}}
+\begin{document}
+
+%% Cover Page %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%{{%%
+\newpage
+\thispagestyle{plain}
+\vstretch
+\begin{center}
+\large
+\begin{tabular}{rl}
+    \strong{Student Number:} & \studentnumberboxes \\[2ex]
+    \strong{Last (Family) Name(s):} & \urule{4in} \\[2ex]
+    \strong{First (Given) Name(s):} & \urule{4in} \\[2ex]
+\end{tabular}
+\end{center}
+\vstretch
+\begin{center}
+\Large
+\rule[.1875\baselineskip]{\textwidth}{1pt}\\
+    \altemph{Do \strong{not} turn this page
+    until you have received the signal to start.} \\
+    In the meantime,
+    please read the instructions below \altemph{carefully}.
+\rule[.1875\baselineskip]{\textwidth}{1pt}\\
+\end{center}
+\vstretch 
+\begin{center}
+\parbox{5in}{
+    \qquad
+    This exam consists of \ref{LastQN} {question\ifnum1<0\ref{LastQN}s\fi} on
+    \pageref{LastPage} {page\ifnum1<0\pageref{LastPage}s\fi}
+    (including this one), printed on both sides of the paper.
+    \altemph{When you receive the signal to start,
+    please make sure that your copy of the test is complete,
+    fill in the identification section above and
+    write your name on the back of the last page.}
+    \qquad
+    
+    Answer each question directly on the test paper, in the space provided - \strong{where a box is provided please write your answer within}.
+    \qquad
+    
+    Write up your solutions carefully!
+    In particular, use notation, terminology, and syntax correctly and
+    explain what you are trying to do ---
+    part marks \altemph{will} be given for showing that
+    you know the general structure of an answer,
+    even if your solution is incomplete.
+    \qquad
+    
+}%parbox
+\hstretch
+\markingguide
+\end{center}
+\newpage
+\question{10}
+For each of the following questions, circle T (true) or F (false).\\
+
+\begin{itemize}[label={T \ \ F \tab}, leftmargin=*]
+    \item The while keyword is used to create loops.
+    \item The expression \texttt{len("Python friends")} evaluates to 13.
+    \item A function can only have one default argument.
+    \item The statement \texttt{x *= 2} is equivalent to \texttt{x = x + 2}.
+    \item The expression \texttt{"hello"[:3]} evaluates to \texttt{"hell"}.
+    \item The expression \texttt{"Hello" + "Cruel" + "World"} creates the string \texttt{"Hello Cruel World"}.
+    \item The expression \texttt{range(1, 3)} generates the sequence 1, 2.
+    \item A function definition must include a return statement.
+    \item The expression \texttt{5 // 2} evaluates to 2.
+    \item The statement \texttt{x = [7, 2, 4]} creates a list x containing three integers.
+\end{itemize}
+
+\newpage
+
+\question{11}
+
+\subquestion{2} What will be the output of this code?\\
+\texttt{
+first\_name = "Python"\\
+last\_name = "Snaky"\\
+print(first\_name + " " + last\_name)\\
+}
+\vspace{0.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{3in}{0pt}\rule[14ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\subquestion{3} What will the output of the following code be?:\\
+\texttt{
+numbers = [6, 5, 4]\\
+numbers.append(4)\\
+numbers.append(5)\\
+numbers = numbers + [6]\\
+print(numbers)\\
+}
+\vspace{0.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{3in}{0pt}\rule[14ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\subquestion{2} What value will x refer to after executing this code?\\
+\texttt{
+x = 5\\
+x *= 2\\
+x += 3\\
+}
+\vspace{0.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{2in}{0pt}\rule[14ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\subquestion{2} What will be stored in the list numbers after this code executes?\\
+\texttt{
+numbers = []\\
+for i in range(3, -1, -1):\\
+\tab numbers.append(i * 2)\\
+}
+\vspace{0.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{3in}{0pt}\rule[14ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\subquestion{2} What will be output by each of these print statements?\\
+\texttt{
+word = "Pythons lumber"\\
+print(len(word))\\
+print(word.upper())\\
+}
+\vspace{0.75 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{3in}{0pt}\rule[24ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+
+\question {10}
+
+\subquestion{6} What is the value of x?\\
+\texttt{
+def make\_triples(n):\\
+\tab li = [] \# start with empty list\\
+\tab while n > 0:\\
+\tab \tab li.append(n * 3)\\
+\tab \tab n -= 1  \# decrease n by 1\\
+\tab return li\\
+\\
+x = make\_triples(6)\\
+}
+\vspace{1.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{5in}{0pt}\rule[24ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\subquestion{4} What is the output of the following program?\\
+\texttt{
+def greet(n):\\
+\tab print("hello", n)\\
+\tab if n > 1:\\
+\tab \tab greet(n-1)\\
+\tab print("goodbye", n)\\
+\\
+greet(2)\\
+}
+\vspace{1.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{5in}{0pt}\rule[54ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\vspace{\stretch{1}}
+
+
+\vspace{\stretch{1}}
+
+\newpage
+
+\question{13}
+
+\subquestion{5} Write a function \texttt{letter\_grade(score)} that converts a numerical score to a letter grade, returned as a string. Given a score (0-100), the function should return a letter grade according to this scale: A (90-100), B (80-89), C (70-79), D (60-69), F (below 60). Include a docstring for the function. You can assume score will be an integer in the range 0-100 (i.e. no invalid inputs).
+\vspace{2.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{6in}{0pt}\rule[84ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\newpage
+
+\subquestion{5} Write a function \texttt{print\_grade\_message(score)} that prints an encouraging message based on the letter grade. It should print:
+\begin{itemize}
+    \item "Excellent work!" for an A
+    \item "Good job!" for a B
+    \item "Keep trying!" for a C
+    \item "Need help?" for a D
+    \item "Please see me." for an F
+\end{itemize}
+This function should call \texttt{letter\_grade(score)} to get the letter grade. Include a docstring and comments. Again, you can assume score is an integer between 0 and 100.
+\vspace{2.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{6in}{0pt}\rule[64ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\newpage
+
+\subquestion{3} Write a program that asks the user for their exam score (0-100) and then prints both their letter grade and an encouraging message using a calls to the \texttt{letter\_grade} and \texttt{print\_grade\_message} functions. You can assume the user inputs an integer in the range 0-100.
+\vspace{2 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{6in}{0pt}\rule[64ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+\newpage
+
+\question{5} [EXTRA CREDIT] Write a function \texttt{is\_vowelly(word)} that checks if a word has equal or more vowels than consonants (termed vowelly). The function should return a boolean, True if the word is half or more vowels, else return False. Here assumes vowels are the letters a, e, i, o, and u. Your function should work with both lower and upper case characters.
+For example, "Adieu" and "goon" are vowelly, while "Python" is not.
+
+\vspace{1.5 cm}
+\begin{center}
+    \begin{tabular}{c}
+     \fbox{\rule{6in}{0pt}\rule[100ex]{0pt}{4ex}}
+    \end{tabular}
+\end{center}
+
+%\vspace{\stretch{1}}
+
+\newpage
+
+
+% Identification information -- name only.
+\begin{center}\textbf{On this page, please write nothing except your name and student number.}
+\end{center}
+\vstretch
+\begin{center}\large
+\begin{tabular}{rl}
+    \strong{Student Number:} & \studentnumberboxes \\[2ex]
+    \strong{Last (Family) Name(s):} & \urule{4in} \\[2ex]
+    \strong{First (Given) Name(s):} & \urule{4in} \\[2ex]
+\end{tabular}
+\end{center}
+\vstretch
+%\fi%condensed
+%\fi%solutions
+% Foot for last page of test paper to indicate total marks.
+\cfoot{{\large Total Marks = \thetotalmarks}}%
+% Labels for marks and last question number.
+\addtocounter{totalmarks}{-1}\refstepcounter{totalmarks}\label{TotalMarks}%
+\addtocounter{bonusmarks}{-1}\refstepcounter{bonusmarks}\label{BonusMarks}%
+\addtocounter{questionnumber}{-1}\refstepcounter{questionnumber}%
+\label{LastQN}%
+% Foot for last page of test paper.
+\rfoot{{\scshape\small End of \ifsolutions\ifcondensed
+    Solutions\else Marking Scheme\fi\else \testhead\fi}}%
+%%}}%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Last Page %%
+
+\end{document}
+% vim:foldmarker=%%{{%%,%%}}%%:foldmethod=marker

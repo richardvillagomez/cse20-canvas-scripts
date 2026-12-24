@@ -1,0 +1,801 @@
+\documentclass[11pt,twoside]{article}
+
+\usepackage{style}
+\usepackage[hmargin=.75in,vmargin=1in]{geometry}
+\usepackage{fancyhdr,lastpage,multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{comment}
+\usepackage{listings}
+
+\graphicspath{images}
+\flushbottom
+\allowdisplaybreaks
+\pagestyle{fancyplain}
+\let\headrule=\empty
+\let\footrule=\empty
+\ifsolutions
+\lhead{{\bfseries \session}}\else
+\lhead[]{{\bfseries \session}}\fi
+\ifsolutions
+\chead{{\bfseries\large \testhead\ ---
+    \ifcondensed Solutions\else Marking Scheme\fi}}\else
+\chead
+   [{\slshape\large }]
+   {{\bfseries\large \testhead}}\fi
+\ifsolutions
+\rhead{{\bfseries \courseno}}\else
+\rhead[]{{\bfseries \courseno}}\fi
+\lfoot{{Page \thepage\ of \pageref{LastPage}}}
+\cfoot[]{\ifsolutions\else\fancyplain{{\slshape\Large Good Luck!}}
+   {}\fi}
+\rfoot[{\scshape\small cont'd$\ldots$}]{{\scshape\small over$\ldots$}}
+
+\newif\ifanswers
+\answersfalse % \answerstrue % or 
+
+\begin{document}
+
+%% Cover Page %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%{{%%
+\newpage
+\thispagestyle{plain}
+\begin{center}
+\large
+\begin{tabular}{@{}rl@{}}
+        Duration: & \strong{180 minutes} \\
+\end{tabular}
+\end{center}
+\vstretch
+\begin{center}
+\large
+\begin{tabular}{rl}
+    \strong{Student Number:} & \studentnumberboxes \\[2ex]
+    \strong{Last (Family) Name(s):} & \urule{4in} \\[2ex]
+    \strong{First (Given) Name(s):} & \urule{4in} \\[2ex]
+\end{tabular}
+\end{center}
+\vstretch
+\begin{center}
+\Large
+\rule[.1875\baselineskip]{\textwidth}{1pt}\\
+    \altemph{Do \strong{not} turn this page
+    until you have received the signal to start.} \\
+    In the meantime,
+    please read the instructions below \altemph{carefully}.
+\rule[.1875\baselineskip]{\textwidth}{1pt}\\
+\end{center}
+\vstretch
+\begin{center}
+\parbox{5in}{
+    \qquad
+    This exam consists of \ref{LastQN} {question\ifnum1<0\ref{LastQN}s\fi} on
+    \pageref{LastPage} {page\ifnum1<0\pageref{LastPage}s\fi}
+    (including this one), printed on both sides of the paper.
+    \altemph{When you receive the signal to start,
+    please make sure that your copy of the test is complete,
+    fill in the identification section above and
+    write your name on the back of the last page.}
+    \qquad
+    
+    Answer each question directly on the test paper, in the space provided.
+    \qquad
+    
+    Write up your solutions carefully!
+    In particular, use notation, terminology, and syntax correctly and
+    explain what you are trying to do ---
+    part marks \altemph{will} be given for showing that
+    you know the general structure of an answer,
+    even if your solution is incomplete.
+    \qquad
+    
+    %If you are unable to answer a question (or part),
+    %you will get 10\% of the marks for that question (or part)
+    %if you write ``I don't know'' and nothing else ---
+    %you will \altemph{not} get those marks
+    %if your answer is completely blank, or
+    %if it contains contradictory statements
+    %(such as ``I don't know'' followed or preceded by
+    %parts of a solution that have not been crossed off).
+}%parbox
+\hstretch
+\markingguide
+\end{center}
+\newpage
+
+\question{20}
+For each of the following questions, circle T (true) or F (false).\\
+\begin{itemize}[label={T \ \ F \tab}, leftmargin=*]
+    \item[T \ \ F] In Python, the symbol \texttt{=} is used for assignment while \texttt{==} is used for comparison.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] The statement \texttt{print("Hello" + 5)} will output \texttt{Hello5}.
+    \ifanswers \textbf{F} (This will raise a TypeError) \fi
+    \item[T \ \ F] Lists in Python are mutable, meaning they can be changed after creation.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] The loop \texttt{for i in range(1, 5):} will iterate through the values 1, 2, 3, 4, 5.
+    \ifanswers \textbf{F} (it goes up to, but does not include, 5) \fi
+    \item[T \ \ F] The expression \texttt{10 / 3} in Python 3 will result in an integer.
+    \ifanswers \textbf{F} (it will result in a float: 3.3333...) \fi
+    \item[T \ \ F] A function without a \texttt{return} statement returns the value \texttt{None}.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] The statement \texttt{s = "Hello"[1]} will result in \texttt{s} referring to \texttt{"H"}.
+    \ifanswers \textbf{F} (it will refer to "e") \fi
+    \item[T \ \ F] In Python, indentation is used to define blocks of code.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] The string method \texttt{join()} divides a string into a list of strings based on spaces by default.
+    \ifanswers \textbf{F} (it concatenates strings) \fi
+    \item[T \ \ F] The line \texttt{if x > 0 and y > 0:} will check if both \texttt{x} and \texttt{y} are positive.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] Python dictionaries use square braces \texttt{[]} for their declaration.
+    \ifanswers \textbf{F} (they use curly braces {}) \fi
+    \item[T \ \ F] The expression \texttt{len([1, 2, 3] + [4, 5])} will return 5.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] A \texttt{while} loop statement block always executes at least once.
+    \ifanswers \textbf{F} (depends on the initial condition) \fi
+    \item[T \ \ F] The statement \texttt{s = "hello".upper()} will result in the variable \texttt{s} referring to \texttt{"HELLO"}.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] The file access mode \texttt{"w"} will create a new file if it doesn't exist.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] Boolean variables in Python can be \texttt{True}, \texttt{False} or \texttt{None}.
+    \ifanswers \textbf{F} (only True and False) \fi
+    \item[T \ \ F] The \texttt{break} statement exits only the innermost loop when used in nested loops.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] Strings in Python are mutable, meaning they can be changed after creation.
+    \ifanswers \textbf{F} (strings are immutable) \fi
+    \item[T \ \ F] A correct way to check if a key, \texttt{k}, exists in a dictionary, \texttt{my\_dict}, is using \texttt{if k in my\_dict:}.
+    \ifanswers \textbf{T} \fi
+    \item[T \ \ F] \texttt{[i for i in range(10)]} is a dictionary comprehension.
+    \ifanswers \textbf{F} (it's a list comprehension) \fi
+\end{itemize}
+\newpage
+
+\newpage
+
+
+% L2/l3
+
+% Test: 
+%* Operators
+%* Booleans
+%* Logical operators
+%* Order of operations
+
+\question{3}
+\subquestion{1} What is the value of x?
+\begin{lstlisting}
+x = 17 // 4
+\end{lstlisting}
+\ifanswers
+\textbf{4}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{1} What is the type of x?
+\begin{lstlisting}
+x = "42"
+\end{lstlisting}
+\vspace{\stretch{1}}
+\ifanswers
+\textbf{str or string (not picky about spelling or capitals)}
+\fi
+
+\subquestion{1} What is the value of the following expression?
+\begin{lstlisting}
+(3**2 <= 10) or (5 % 2 == 0 and 4 > 3)
+\end{lstlisting}
+\ifanswers
+\textbf{True}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L4
+% Conditional control flow:
+% If statements
+% Looping control flow:
+%   While loops 
+%   For loops
+
+\question{6}
+
+\subquestion{2} What is the output of this code?
+\begin{lstlisting}
+for i in range(10, 0, -2):
+    print(i, end=' ')
+\end{lstlisting}
+\ifanswers
+\textbf{10 8 6 4 2}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{4} What is the value of x?
+\begin{lstlisting}
+x = []
+for i in range(3, 5): 
+  for j in range(2, 4):
+    x.append(i * j)
+\end{lstlisting}
+\ifanswers
+\textbf{[6, 9, 8, 12]}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+\question{12}
+\subquestion{3} Explain what variables are in Python, how they're created, and why they are useful in programming.
+\vspace{\stretch{1}}
+\ifanswers
+\textbf{Variables in Python are names that refer to values stored in memory. They are created using assignment statements (e.g., x = 5). Variables are useful because they allow us to store, reference, and manipulate data in our programs without having to repeatedly write out the values. (1pt for reasonable definition, 1pt for explaining how they're created, 1pt for explaining their usefulness)}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{4} Write a function count\_down(n) that uses a while loop to print all integers from n (inclusive) down to 1 (inclusive), with each number on a new line. The function should not return anything. Assume n is a positive integer.
+\ifanswers
+\textbf{Rubric: 1pt for correct function definition, 1pt for using a while loop properly, 2pts for correct logic/implementation.}
+\begin{lstlisting}
+def count_down(n):
+    """
+    Print all integers from n down to 1.
+    
+    Args:
+        n: A positive integer to start counting from
+    """
+    while n > 0:
+        print(n)
+        n = n - 1  # Decrement n
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\vspace{\stretch{1}}
+
+\newpage
+
+\subquestion{5} Write a function, median\_three, that takes three numerical arguments a, b, c and returns the middle value of a, b and c, i.e. not the minimum or maximum but value in the middle. Include a docstring and comments. 
+\ifanswers
+\textbf{Rubric: 1pt for a correct function definition, 1pt for including a reasonable docstring, 1pt for comments, 2pt for correct implementation. Could sort a list and return the middle value alternatively, or use min and max functions to eliminate the smallest and largest values}
+\begin{lstlisting}
+def median_three(a, b, c):
+    """
+    Calculate the median of three numbers.
+    
+    Args:
+        a: First number
+        b: Second number
+        c: Third number
+        
+    Returns:
+        The median of the three input numbers
+    """
+    if a <= b <= c or c <= b <= a:
+        return b
+    elif b <= a <= c or c <= a <= b:
+        return a
+    else:
+        assert b <= c <= a or a <= c <= b  # Sanity check  (not needed)
+        return c
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\vspace{\stretch{1}}
+
+\newpage
+
+
+% L6
+% Functions, namespaces and scope
+% PEP 8 (v. briefly)
+% A revisit to debugging, now that we're writing longer programs
+% The concept of unit-testing
+\question{5}
+\subquestion{2} What is the output of the following code? Explain what this demonstrates about variable scope in Python.
+\begin{lstlisting}
+def modify_value():
+    x = 20
+    print("Inside function:", x)
+
+x = 10
+modify_value()
+print("Outside function:", x)
+\end{lstlisting}
+\ifanswers
+\textbf{Output:}
+\begin{lstlisting}
+Inside function: 20
+Outside function: 10
+\end{lstlisting}
+\textbf{
+This demonstrates that variables defined inside a function have local scope and don't affect variables with the same name in the global scope. The x inside the function is different from the x outside the function. (1pt for correct output, 1pt for explanation)
+}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{3} The following function has a bug. Identify the bug and explain how to fix it.
+\begin{lstlisting}
+def count_vowels(text):
+    """Count the number of vowels in the given text."""
+    vowels = ["a", "e", "i", "o", "u"]
+    count = 0
+    
+    for char in text:
+        if char in vowels:
+            count += 1
+    
+    return count
+
+# Example usage:
+print(count_vowels("Ouch Adieu"))  # Should count 6 vowels
+\end{lstlisting}
+\ifanswers
+\textbf{Bug: The function doesn't handle uppercase vowels. 
+Fix: Convert the input text to lowercase before checking for vowels, or include uppercase vowels in the list.
+(1pt for identifying the bug, 2pts for correct fix)}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L7
+% Strings
+\question{3}
+\subquestion{1} What gets printed to the screen?
+\begin{lstlisting}
+print("-" + "Python" + "-" * 3)
+\end{lstlisting}
+\ifanswers
+\textbf{Output: (note three dashes at end)}
+\begin{lstlisting}
+-Python---
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{1} What is the value of result?
+\begin{lstlisting}
+message = "Programming in Python"
+result = message[3:8].upper()
+\end{lstlisting}
+\ifanswers
+\textbf{GRAMM}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{1} What is the output of the following?:
+\begin{lstlisting}
+name = "Alex"
+age = 20
+major = "Computer Science"
+print(f"My name is {name}, I am {age} years old, and I study {major}.")
+\end{lstlisting}
+\ifanswers
+\textbf{My name is Alex, I am 20 years old, and I study Computer Science.}
+\fi
+\vspace{\stretch{1}}
+\newpage
+
+% L8
+% break statement
+% continue statement
+\question{4}
+\subquestion{2} What is the output of the following code?
+\begin{lstlisting}
+for i in range(1, 8):
+    if i % 3 == 0:
+        continue
+    print(i, end=" ")
+\end{lstlisting}
+\ifanswers
+\textbf{1 2 4 5 7}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} What values will be the value of `numbers` after this code executes?
+\begin{lstlisting}
+numbers = []
+for i in range(10):
+    if i > 7:
+        break
+    if i % 2 == 0:
+        numbers.append(i)
+\end{lstlisting}
+\ifanswers
+\textbf{[0, 2, 4, 6]}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+%Odds and ends - abbreviated assignment
+% L11
+% Pass
+% None
+% List comprehensions
+% Is vs. ==
+% Iterables vs. lists
+% Modules:
+\question{4}
+\subquestion{2} Write a statement to import the `randint' function into your program from the `random' module.
+\ifanswers
+\textbf{from random import randint (2pts for correct import statement)}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} Complete the code below to create a list comprehension that generates a list of the squares of all even numbers from 1 (inclusive) to 10 (inclusive).
+\begin{lstlisting}
+even_squares = [????]
+\end{lstlisting}
+\ifanswers
+\textbf{even\_squares = [x**2 for x in range(1, 11) if x \% 2 == 0] (1pt for correct list comprehension structure, 1pt for correctly filtering even numbers)}
+
+\textbf{Alternatively: even\_squares = [x**2 for x in range(2, 11, 2)] (1pt for correct list comprehension structure, 1pt for correctly filtering even numbers)}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L17 - dictionaries / sets
+\question{4}
+\subquestion{2} What is the output of the following code?
+\begin{lstlisting}
+student = {"name": "Alex", "age": 20, "major": "Computer Science"}
+print(student["major"])
+student["age"] = 21
+print(student["age"])
+\end{lstlisting}
+\ifanswers
+\textbf{Output:}
+\begin{lstlisting}
+Computer Science
+21
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} Given the following sets, what is the value of result?
+\begin{lstlisting}
+fruits = {"apple", "banana", "cherry", "orange"}
+citrus = {"lemon", "orange", "grapefruit"}
+result = fruits.intersection(citrus)
+\end{lstlisting}
+\ifanswers
+\textbf{\{"orange"\}}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L12 - Files
+\question{5} Write a function called \texttt{save\_shopping\_list} that takes a file name (as a string) and a list of items (as a list of strings) and writes each item on a separate line in the file. 
+
+For example, if the function is called like this:
+\begin{lstlisting}
+items = ["milk", "eggs", "bread", "apples"]
+save_shopping_list("shopping.txt", items)
+\end{lstlisting}
+
+The resulting file \texttt{shopping.txt} should contain:
+\begin{lstlisting}
+milk
+eggs
+bread
+apples
+\end{lstlisting}
+
+Make sure to properly open and close the file in your implementation.
+
+\ifanswers
+\textbf{Rubric}
+\begin{itemize}
+    \item \textbf{Defines function name and parameters correctly (1pt)}
+    \item \textbf{Correctly opens file for writing (1pt)}
+    \item \textbf{Correctly closes file either with 'with' statement or explicit close (1pt)}
+    \item \textbf{Writes each item to the file (1pt)}
+    \item \textbf{Writes each item on a separate line with proper newline characters (1pt)}
+\end{itemize}
+
+\begin{lstlisting}
+def save_shopping_list(file_name, items):
+    """
+    Save a list of shopping items to a file, one item per line.
+    
+    Args:
+        file_name: Name of the file to write to
+        items: List of strings representing shopping items
+    """
+    with open(file_name, 'w') as f:
+        for item in items:
+            f.write(f"{item}\n")
+\end{lstlisting}
+
+\begin{lstlisting}
+# Alternative solution using generator expression and writelines
+def save_shopping_list(file_name, items):
+    """
+    Save a list of shopping items to a file, one item per line.
+    
+    Args:
+        file_name: Name of the file to write to
+        items: List of strings representing shopping items
+    """
+    with open(file_name, 'w') as f:
+        f.writelines(item + '\n' for item in items)
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\newpage
+
+% L20-22 - Classes
+\question{16}
+\subquestion{6} Define a class called Book with three attributes (instance variables): title, author, and year\_published and one method display\_info, which prints the values of the attributes on the screen. Give each argument to the constructor method a default value of the empty string for strings and 0 for the year. The following code should work:
+\begin{lstlisting}
+book = Book("The Hobbit", "J.R.R. Tolkien", 1937)
+book.display_info()
+\end{lstlisting}
+Results in the output:
+\begin{lstlisting}
+Title: The Hobbit
+Author: J.R.R. Tolkien
+Published: 1937
+\end{lstlisting}
+\ifanswers
+\textbf{Rubric}
+\begin{itemize}
+    \item \textbf{Defines class using class keyword and name (1pt)}
+    \item \textbf{Defines \_\_init\_\_ method with correct arguments (1pt)}
+    \item \textbf{Correctly uses default argument values (1pt)}
+    \item \textbf{Creates instance variables in \_\_init\_\_ (1pt)}
+    \item \textbf{Correctly defines display\_info function (1pt)}
+    \item \textbf{Reasonably prints attributes (1pt)}
+\end{itemize}
+\begin{lstlisting}
+class Book:
+    def __init__(self, title="", author="", year_published=0):
+        self.title = title
+        self.author = author
+        self.year_published = year_published
+        
+    def display_info(self):
+        print(f"Title: {self.title}")
+        print(f"Author: {self.author}")
+        print(f"Published: {self.year_published}")
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\newpage
+
+\subquestion{3} Extend the Book class by implementing a method such that the following usage:
+\begin{lstlisting}
+book = Book("The Hobbit", "J.R.R. Tolkien", 1937)
+print(book)
+\end{lstlisting}
+Results in the output:
+\begin{lstlisting}
+The Hobbit by J.R.R. Tolkien (1937)
+\end{lstlisting}
+There is no need to rewrite the whole class definition, just the appropriate method.
+\ifanswers
+\textbf{Proposed rubric}
+\begin{itemize}
+    \item \textbf{Correctly defines \_\_str\_\_(self): method (1 pts)}
+    \item \textbf{Returns a string (1pt)}
+    \item \textbf{Creates correct string format (1pt)}
+\end{itemize}
+\begin{lstlisting}
+def __str__(self):
+    return f"{self.title} by {self.author} ({self.year_published})"
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{3} Use inheritance to create a child class of Book called Ebook which adds a format attribute (like "PDF", "EPUB", etc.) with a default value of the empty string to the constructor. You do not need to alter the display\_info method you implemented. Call the parent constructor within the new constructor. The following usage should work:
+\begin{lstlisting}
+ebook = Ebook("Python Basics", "John Smith", 2022, format="PDF")
+print(ebook.format)
+\end{lstlisting}
+Resulting in it printing `PDF`. 
+\ifanswers
+\begin{itemize}
+    \item \textbf{Correctly defines Ebook Class with inheritance from Book (1 pts)}
+    \item \textbf{Calls parent constructor (either super or by calling the method of the class directly (1pt)}
+    \item \textbf{Adds format instance variable (1pts)}
+\end{itemize}
+\begin{lstlisting}
+class Ebook(Book):
+    def __init__(self, title="", author="", year_published=0, format=""):
+        super().__init__(title, author, year_published)
+        self.format = format
+\end{lstlisting}
+\fi
+\vspace{\stretch{1}}
+\newpage
+
+\subquestion{2} When should you consider using composition instead of inheritance in designing classes?
+\ifanswers
+\textbf{Composition could be used when there is a "has-a" relationship rather than an "is-a" relationship. For example, a Library "has" Books but is not a type of Book. Composition is appropriate when one object is made up of or contains other objects. (2pts)}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} When should you consider using inheritance instead of composition in designing classes?
+\ifanswers
+\textbf{Inheritance could be used when there is an "is-a" relationship, meaning one class is a specialized version or type of another class. For example, an Ebook "is a" Book with additional attributes. Inheritance allows for code reuse and establishing a hierarchy of related classes. (2pts)}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+% L5
+% Function definitions and function calls
+% Docstrings
+% Return values
+% The stack: complex control flow: functions calling each other
+% Recursion
+% Nested functions
+% Functions as arguments
+
+\question{6}
+
+\subquestion{2} What is the output of this code?
+\begin{lstlisting}
+def mystery(word):
+    """Perform a transformation on the input word."""
+    if len(word) <= 1:
+        return word
+    return word[-1] + mystery(word[1:-1]) + word[0]
+    
+print(mystery("python"))
+\end{lstlisting}
+\ifanswers
+\textbf{nohtyp}
+\fi
+\vspace{\stretch{1}}
+
+\subquestion{2} What is the output of this code that demonstrates mutual recursion?
+\begin{lstlisting}
+def is_e(n):
+    if n == 0:
+        return True
+    else:
+        return is_o(n-1)
+
+def is_o(n):
+    if n == 0:
+        return False
+    else:
+        return is_e(n-1)
+
+print(is_e(4), is_o(5))
+\end{lstlisting}
+\ifanswers
+\textbf{True True}
+\fi
+\vspace{\stretch{1}}
+
+\newpage
+
+\subquestion{2} Complete the function below by replacing ???? with code that applies the function f to each element in the list items and returns a new list with the results (you can write your answer next to the question marks or below).
+\begin{lstlisting}
+def apply_to_all(f, items):
+    """
+    Apply function f to each element in items and return 
+    a new list containing the results.
+    """
+    return ????
+    
+# Example usage:
+# apply_to_all(lambda x: x*x, [1, 2, 3]) should return [1, 4, 9]
+\end{lstlisting}
+\ifanswers
+\textbf{return [f(item) for item in items]}
+Alternatively: 
+   result = [];
+   for item in items:
+      result.append(f(item));
+   return result
+\fi
+\vspace{\stretch{1}}
+
+% L19 - yield keyword
+
+\question{3}[EXTRA CREDIT] Write a generator function multiples\_of\_thirteen that uses the \textbf{yield} keyword to iterate over multiples of thirteen starting from the first (13):
+\begin{lstlisting}
+for i in multiples_of_thirteen(5):
+    print(i, end=` ')
+\end{lstlisting}
+Produces the output: 
+\begin{lstlisting}
+13 26 39 52 65
+\end{lstlisting}
+The argument to the function should specify the length of the sequence as an integer greater than or equal to 0. 
+
+\ifanswers
+\textbf{Rubric}
+\begin{itemize}
+    \item \textbf{Correctly specifies the function definition. 1pt}
+    \item \textbf{Correctly iterates over multiples 1pt}
+    \item \textbf{Correctly uses yield keyword 1pts}
+\end{itemize}
+
+\begin{lstlisting}
+def multiples_of_thirteen(x):
+    """Iterates over multiples of thirteen, returning each successively using yield"""
+    for i in range(1, x+1): # Loop over multiples of thirteen.
+        yield i*13
+\end{lstlisting}
+\fi
+
+\vspace{\stretch{1}}
+
+\newpage
+
+
+% Exceptions
+
+\question{4} [EXTRA CREDIT] Write a function get\_int() to read an integer from a user and return it.
+Repeatedly request input until the user inputs a valid number. \textbf{Use exception handling} to manage the case the user does not input a valid integer, printing a warning message `Invalid integer input' before asking again for a valid input. You can assume a valid input is a string that the int() function can convert to an integer.
+
+\ifanswers
+\textbf{Rubric:}
+\begin{itemize}
+    \item \textbf{1 pt for using input}
+\item \textbf{1 pt for casting input result to integer}
+\item \textbf{1 pt for using a loop to repeatedly poll user}
+\item \textbf{1 pt for using try / except}
+\item \textbf{1 pt for correctly printing warning}
+\item  \textbf{1 pt for correctly returning value when valid, e.g. using continue for control flow as in example below}
+\end{itemize}
+
+\begin{lstlisting}
+def get_int():
+    """Safely reads an integer from the user using input, repeatedly requesting
+    the number until a valid integer is provided.
+    """
+    while True: # Go round until we get what we want
+       try:
+            i = int(input("Enter an integer: ")) # Poll the user
+       except:
+            print("Invalid integer input") # Inform user input is invalid
+            continue
+       return i
+\end{lstlisting}
+\fi
+
+\vspace{\stretch{1}}
+
+\newpage
+
+
+
+\begin{center}\textbf{On this page, please write nothing except your name and student number.}
+\end{center}
+\vstretch
+\begin{center}\large
+\begin{tabular}{rl}
+    \strong{Student Number:} & \studentnumberboxes \\[2ex]
+    \strong{Last (Family) Name(s):} & \urule{4in} \\[2ex]
+    \strong{First (Given) Name(s):} & \urule{4in} \\[2ex]
+\end{tabular}
+\end{center}
+\vstretch
+\fi%condensed
+\fi%solutions
+% Foot for last page of test paper to indicate total marks.
+\cfoot{{\large Total Marks = \thetotalmarks}}%
+% Labels for marks and last question number.
+\addtocounter{totalmarks}{-1}\refstepcounter{totalmarks}\label{TotalMarks}%
+\addtocounter{bonusmarks}{-1}\refstepcounter{bonusmarks}\label{BonusMarks}%
+\addtocounter{questionnumber}{-1}\refstepcounter{questionnumber}%
+\label{LastQN}%
+% Foot for last page of test paper.
+\rfoot{{\scshape\small End of \ifsolutions\ifcondensed
+    Solutions\else Marking Scheme\fi\else \testhead\fi}}%
+%%}}%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Last Page %%
+
+
+
+\end{document}
+% vim:foldmarker=%%{{%%,%%}}%%:foldmethod=marker
