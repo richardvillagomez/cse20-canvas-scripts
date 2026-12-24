@@ -1,2 +1,2 @@
-# cse20
-Private stuff (exams etc.) for CSE20, in particular exams
+# CSE20 Canvas Scripts
+Python scripts for assignment grades.
